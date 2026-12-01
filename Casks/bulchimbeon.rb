@@ -1,6 +1,6 @@
 cask "bulchimbeon" do
-  version "0.12.6"
-  sha256 "f43301ea556e28587f86a23150a95c32d19246d7547ae9ba2a451c49b0267acc"
+  version "0.12.7"
+  sha256 "16891e2ba12255568b7f3898b6b4396248dd5537fbc2da922233aae565db6c27"
 
   url "https://github.com/s3onghyun/bulchimbeon/releases/download/v#{version}/Bulchimbeon-#{version}.zip"
   name "Bulchimbeon"
