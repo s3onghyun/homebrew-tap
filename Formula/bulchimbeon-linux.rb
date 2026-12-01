@@ -7,12 +7,12 @@ class BulchimbeonLinux < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/s3onghyun/bulchimbeon/releases/download/v0.12.7/bulchimbeon_0.12.7_linux_amd64.tar.gz"
-      sha256 "2ad1e4cc988feea4980652cd52b11652c0af0eb1bbc39777fdb50e839cc71889"
+      url "https://github.com/s3onghyun/bulchimbeon/releases/download/v0.12.8/bulchimbeon_0.12.8_linux_amd64.tar.gz"
+      sha256 "914337ab66ebffe03a7355d353df75e4a63339622a63a6d5e08f29f6813da19f"
     end
     on_arm do
-      url "https://github.com/s3onghyun/bulchimbeon/releases/download/v0.12.7/bulchimbeon_0.12.7_linux_arm64.tar.gz"
-      sha256 "1c4d885f186a7f1aebb1d7f7c2724d49a75fd80aa028d09fcde95d66fc150d16"
+      url "https://github.com/s3onghyun/bulchimbeon/releases/download/v0.12.8/bulchimbeon_0.12.8_linux_arm64.tar.gz"
+      sha256 "cb98422a8b8ca8a731536a61776404cd84d4e8e23e86b6a9a167051c79dd91be"
     end
   end
 
