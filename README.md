@@ -1,18 +1,41 @@
 # s3onghyun/homebrew-tap
 
 ```bash
-brew install --cask s3onghyun/tap/bulchimbeon      # macOS
+brew trust s3onghyun/tap        # 한 번만 (Homebrew 6.0 이상) / once (Homebrew 6.0+)
+```
+
+Cask (macOS):
+
+```bash
+brew install --cask s3onghyun/tap/bulchimbeon      # macOS 13+
 brew install --cask s3onghyun/tap/token-yugong     # macOS 13+
 brew install --cask s3onghyun/tap/edge-odyssey     # macOS 13+, Apple silicon
-brew trust s3onghyun/tap && brew install --cask s3onghyun/tap/keyray   # macOS 14+, Apple silicon
+brew install --cask s3onghyun/tap/keyray           # macOS 14+, Apple silicon
+brew install --cask s3onghyun/tap/wound            # macOS 14+
+```
+
+Formula:
+
+```bash
 brew install s3onghyun/tap/bulchimbeon-linux       # Linux
 brew services start bulchimbeon-linux              # Linux: systemd 사용자 유닛
 brew install s3onghyun/tap/agent-otel-kit          # macOS, Linux
 ```
 
-Homebrew 7 부터는 다른 tap 의 cask·formula 를 신뢰(trust)해야 읽는다. 위처럼 `s3onghyun/tap/<이름>`
-전체 이름으로 설치하면 그 하나를 저절로 신뢰하므로 위 명령은 그대로 된다. 설치 전에 `brew info` 로
-먼저 보려면 `brew trust --cask s3onghyun/tap/<이름>` (tap 전체는 `brew trust s3onghyun/tap`) 을 먼저 실행한다.
+`brew tap s3onghyun/tap` 은 따로 실행하지 않는다. 위 `brew install` 이 tap 을 저절로 받는다.
+
+## 업그레이드 / Upgrade
+
+```bash
+brew update && brew upgrade --cask s3onghyun/tap/<app>
+brew update && brew upgrade s3onghyun/tap/<formula>
+```
+
+Homebrew 6.0 부터 Homebrew 공식이 아닌 tap 은 trust 해야 쓸 수 있습니다. 그 전에 설치했다면 한 번만 `brew trust s3onghyun/tap` 을 실행하세요.
+하지 않으면 `brew upgrade` 는 이 앱을 말없이 건너뛰고, `brew upgrade --cask <app>` 은 "untrusted tap" 에러를 냅니다.
+
+Since Homebrew 6.0, non-official taps must be trusted. If you installed before that, run `brew trust s3onghyun/tap` once;
+otherwise `brew upgrade` silently skips this app and `brew upgrade --cask <app>` fails with "untrusted tap".
 
 | Cask | 설명 |
 |------|------|
@@ -20,6 +43,7 @@ Homebrew 7 부터는 다른 tap 의 cask·formula 를 신뢰(trust)해야 읽는
 | [token-yugong](https://github.com/s3onghyun/token-yugong) | ⛰️ 우공 — Claude Code·Codex 사용 한도를 보여 주는 메뉴바 픽셀 펫 |
 | [edge-odyssey](https://github.com/s3onghyun/edge-odyssey) | ⛵ 엣지 오디세이 — 화면 가장자리를 항해하는 뽀모도로, Claude Code 가 부르면 빛난다 |
 | [keyray](https://github.com/s3onghyun/keyray) | ⌘ 키레이 — 키 입력·단축키를 화면에 보여 주고, AI 에이전트가 하는 일을 알리게 하는 메뉴바 앱 |
+| [wound](https://github.com/s3onghyun/wound) | ⌚ 태엽을 감아야 가는 macOS 기계식 시계 |
 
 | Formula | 설명 |
 |---------|------|
