@@ -1,11 +1,11 @@
 cask "token-yugong" do
-  version "0.3.9"
-  sha256 "d7db8a73dff4d2bc5042a23ca8867094adc8b15fcfd9cf4183dc5c46dfd077ae"
+  version "0.4.0"
+  sha256 "8811b25c7721bc0b6e19ee8e1f7a1acba1192f5153d67d45dbd4a8abb0916de8"
 
   url "https://github.com/s3onghyun/token-yugong/releases/download/v#{version}/TokenYugong-#{version}-macos-universal.zip"
   name "Token Yugong"
   name "우공"
-  desc "Pixel-art menu bar pet for Claude Code and Codex usage limits"
+  desc "Pixel-art menu bar pet for AI provider usage limits"
   homepage "https://github.com/s3onghyun/token-yugong"
 
   livecheck do
@@ -26,7 +26,11 @@ cask "token-yugong" do
   ]
 
   caveats <<~EOS
-    Before uninstalling, remove the "statusLine" entry for Token Yugong
-    from ~/.claude/settings.json (the app’s guide has an Undo button).
+    Provider readings require Node.js 22.19+ and quota-axi, installed separately:
+      npm install -g quota-axi
+    See https://github.com/s3onghyun/token-yugong#set-up-provider-readings
+
+    If you connected a Claude status line in an older version, remove its entry
+    from ~/.claude/settings.json before uninstalling.
   EOS
 end
